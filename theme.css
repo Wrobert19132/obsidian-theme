@@ -1,0 +1,413 @@
+
+body.theme-dark {
+    --float-width: 200px;
+
+
+    --file-line-width: 850px;
+
+    --h1-size: 2.3em;
+
+    /* Catppuccin mocha colours! */ 
+
+    --color-rosewater: #f5e0dc;
+    --color-flamingo: #f2cdcd;
+    --color-pink: #f5c2e7;
+    --color-mauve: #cba6f7; 
+    --color-red: #f38ba8;
+    --color-maroon: #eba0ac;
+    --color-peach: #fab387;
+    --color-yellow: #f9e2af;
+    --color-green: #a6e3a1;
+    --color-teal: #94e2d5;
+    --color-sky: #89dceb;
+    --color-sapphire: #74c7ec;
+    --color-blue: #89b4fa;
+    --color-lavender: #b4befe;
+
+    --color-crust: #11111b;
+    --color-mantle: #181825;
+    --color-base: #1e1e2e;
+    --color-surface: #313244;
+    
+   
+    --text-normal: #cdd6f4;
+    --text-muted: #bac2de;
+    --text-faint: #a6adc8;
+
+    --background-primary: var(--color-base);
+    --background-primary-alt: var(--color-surface);
+
+    --background-secondary: var(--color-base);
+    --background-secondary-alt: var(--color-surface);
+
+
+    /* Border colours */
+    --background-modifier-border: var(--background-primary-alt);
+    --canvas-color: 49, 50, 68;
+
+
+    /* Selection Colours, for fields, etc */
+    --background-modifier-border-hover: var(--background-modifier-border);
+    --background-modifier-border-focus: var(--color-lavender);
+    --background-modifier-form-field: var(--background-primary-alt);
+
+    /* Dropdown Colors, used in settings */
+    --dropdown-background: var(--background-primary-alt);
+
+
+
+    /* Compat, for obsidian's colour system */
+    --color-cyan: var(--color-sky);
+    --color-orange: var(--color-peach);
+    --color-purple: var(--color-mauve);
+
+    --page-paper: var(--background-secondary);
+    --page-background: #181825;
+
+    --color-bold: var(--color-sapphire);
+
+
+    /*    
+    --background-modifier-hover: var(--background-secondary);
+    --background-modifier-active-hover: red;
+
+    --background-modifier-error-rgb: red;
+    --background-modifier-error: red;
+    --background-modifier-error-hover: red;
+    --background-modifier-success-rgb: red;
+    --background-modifier-success: red;
+    --background-modifier-message: red;
+
+
+
+    --background-modifier-form-field: red;
+    */
+    
+    --titlebar-background-focused: var(--background-secondary);
+    --text-accent: var(--interactive-accent);
+
+    --icon-color: var(--interactive-accent);
+    --icon-color-hover: var(--icon-color);
+    --text-selection: hsla(var(--interactive-accent-hsl), 0.25);
+
+
+    --text-highlight-bg: hsla(var(--color-yellow-hsl), 0.25);
+
+
+    --nav-item-color: var(--text-faint);
+
+
+    --file-margins: 15px;
+}
+
+
+/* 
+Style folders in the folder tree 
+*/
+.tree-item-self {
+    --nav-collapse-icon-color: var(--icon-color);
+    --nav-collapse-icon-color-collapsed: var(--icon-color);
+}
+
+.tree-item:nth-of-type(8n+2) > .tree-item-self{
+    --icon-color: var(--color-red);
+}
+
+.tree-item:nth-of-type(8n+3) > .tree-item-self{
+    --icon-color: var(--color-orange);
+}
+
+.tree-item:nth-of-type(8n+4) > .tree-item-self{
+    --icon-color: var(--color-yellow);
+}
+
+.tree-item:nth-of-type(8n+5) > .tree-item-self{
+    --icon-color: var(--color-green);
+}
+
+.tree-item:nth-of-type(8n+6) > .tree-item-self{
+    --icon-color: var(--color-cyan);
+}
+
+.tree-item:nth-of-type(8n+7) > .tree-item-self{
+    --icon-color: var(--color-blue);
+}
+
+.tree-item:nth-of-type(8n+8) > .tree-item-self{
+    --icon-color: var(--color-purple);
+}
+
+.tree-item:nth-of-type(8n+9) > .tree-item-self{
+    --icon-color: var(--color-pink);
+}
+
+
+
+/*
+Various styling options for the main/center view.
+*/
+.mod-root.workspace-split.mod-vertical {
+
+    /* 
+    Styling for images.
+    */
+    .view-content:has(.image-container) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .image-container {
+            max-width: 50%;
+        }
+    }
+
+    /* 
+    Styling for the graph view - just make the background a bit.
+    Rule reads "apply to root when the current focused window is a markdown note"
+    */
+    .view-content:has(.graph-controls) {
+        & {
+            background-color: var(--page-background) !important;
+        }
+    }
+
+
+
+    /* 
+    Styling for the notes view.
+    Rule reads "apply to root when the current focused window is a markdown note"
+    */
+    div > .workspace-leaf-content > .view-content > :is(.markdown-source-view) {
+
+        /* Puts a special dot-matrix background in */
+        & {
+            background-image: radial-gradient(circle, var(--interactive-accent) 1px, rgba(0, 0, 0, 0) 1px) !important;
+            background-size: 40px 40px;
+            background-color: var(--page-background);
+        }
+
+
+        /* Puts my logo before note titles */
+        .inline-title:before {
+            content: url('data:image/svg+xml,<!-- Logo --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="2.7em" height="2.7em"><mask id="moonMaker" mask-type="luminance"><rect x="0" y="0" width="100" height="100" fill="white"/><rect x="18" y="18" width="84" height="84" fill="black"/></mask><mask id="starMaker" mask-type="luminance"><rect x="35" y="35" width="18" height="18" fill="white"/></mask><g transform="translate(0,50) rotate(-45,0,0)"><rect fill="currentColor" style="color: transparent" class="background" x="0.1" y="0.1" width="70.5" height="70.5"/><rect fill="currentColor" style="color: %23cdd6f4" class="moon" x="0" y="0" width="70.7" height="70.7" mask="url(%23moonMaker)" /><rect fill="currentColor" style="color: %23cdd6f4" class="star" x="0" y="0" width="70.7" height="70.7" mask="url(%23starMaker)"/></g></svg> ');
+            padding-right: 2px;
+            vertical-align: middle;
+        }
+
+        .inline-title:empty::before {
+            display: none;
+        }
+
+        /* Shows the dot-matrix background, under the notes */
+        .workspace-leaf, .view-content, .cm-scroller .cm-sizer {
+            --background-primary: transparent;
+        }
+
+        /* Makes the gap between the title and the note content smaller */
+        div.cm-line.HyperMD-header {
+            padding-top: 0px;
+        }
+
+        /* Gives the title an underline, styles it slightly */
+        .inline-title {
+            border-bottom: solid var(--text-faint) 1px;
+            padding-bottom: 16.4px;
+            margin-bottom: 8px;
+        }
+
+
+        /* Makes the main part of the note a 'page' placed on the background */
+        .cm-sizer {
+            background-color: var(--page-paper);
+            padding: 25px;
+
+        }
+
+
+        /* Introduces a gap at the top of the 'page' */
+        .cm-scroller:has(> .cm-sizer) {
+            padding-top: 64px !important;
+        }
+
+
+        @media screen and (max-width: 875px) {
+            --file-margins: 0px;
+            
+            &.workspace-split.mod-vertical {
+                background-image: none !important;
+            }
+        }
+    }
+}
+
+
+
+div.cm-callout:has(div.callout[data-callout*="review"]) { 
+    .callout {
+        background-color: var(--background-secondary-alt);
+        padding: 3px 10px;
+        margin: 0px;
+
+
+        p {
+            margin-top: 0px;
+            margin-bottom: 0px;
+        }
+
+        p:last-child:not(:first-child) {
+            float: right;
+        }        
+
+    }
+
+    .callout-title {
+        display: none;
+    }
+}
+
+
+div.cm-callout:has(.callout:is(
+    [data-callout*="figure"],
+    [data-callout*="review"],
+)) {
+
+    display: inline;
+    z-index: 0;
+
+
+
+    & + .cm-line:has(> br) {
+        display: none;
+    }
+
+    &, * {
+        position: relative;
+        z-index: 99;
+    }
+
+    div.edit-block-button {
+        display: none;
+    }
+}
+
+
+
+/* 
+Styling for my "figure divs". 
+Does some horrendous hacky things to work, but it works!
+*/
+div.cm-callout:has( div > :is(div.callout[data-callout*="figure"])) {
+    .callout {
+        width: 35%; /* Default size */
+
+        /* Disable the callout's default styling */
+        margin: 15px;
+        margin-top: 0px;
+        border-radius: 0px;
+        background-color: transparent;
+        padding: 0px;
+        text-align: center;
+        overflow: hidden;
+
+        /* Hide the title */
+        .callout-title {
+            display: none;
+        }
+
+        /* Style the content. Hacky stuff to get it floating nice */
+        .callout-content {
+            overflow: hidden;
+            > p {
+                margin: 0px;
+                display: inline;
+                flex-direction: column;
+
+
+                /* Hide the first break, so the text is placed close to the figure*/
+                > br:first-of-type {
+                display: none;
+                }
+
+                /* further hacky stuff to get things displaying nice */
+                span.image-embed {
+
+
+                    > img {
+                        padding-bottom: 5px;
+
+                        margin: 0px;
+                        display: block;
+                        max-width: 100%;
+                    }
+                }
+            }
+
+        }
+    }
+
+    /* The default position for the callout is centred. */
+    div.callout {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    div > div.callout[data-callout*="polaroid"] {
+
+        background-color: white;
+        color: black;
+        /* transform: rotate(1deg); */
+        padding: 7px;
+        
+        > div.callout-content > p {
+            font-family: Excalifont, serif;
+            font-size: 15px;
+            span.image-embed {
+                img {
+                    padding-bottom: 10px;
+                    aspect-ratio: 1/1;
+                    object-fit: cover;                
+                }
+            }
+
+            > a {
+                color: darkblue;
+            }
+
+
+        }
+    }
+}
+
+
+/*
+Top selector here is just to arbitarily increase specificy. I should find a better way to do
+this.
+*/
+div.cm-callout.cm-callout.cm-callout {
+
+    /* centers a callout. Automatically scales up. */
+    .callout[data-callout*="center"] {
+        width: 75%;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    /* Floats the callout to the right */
+    .callout[data-callout*="right"] {
+        float: right;
+        margin-right: 0px;
+        margin-left: 17.5px;
+        margin-top: 7px;
+        max-width: 50%;
+    }
+
+
+    /* Floats the callout to the left. */
+    div.callout[data-callout*="left"] {
+        float: left;
+        margin-top: 6px;
+        margin-left: 0px;
+        margin-right: 17.5px;
+        max-width: 50%;
+    }
+}
+
